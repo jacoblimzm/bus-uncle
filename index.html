@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#D42E12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bus Uncle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header">
+    <h1 class="app-title">Bus Uncle</h1>
+    <div class="header-actions">
+      <span id="clock" class="clock" aria-live="polite"></span>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark mode" title="Toggle theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button id="add-btn" class="icon-btn add-btn" aria-label="Add a bus stop" title="Add stop">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span class="add-btn-label">Add</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- JS renders views here -->
+  </main>
+
+  <!-- Edit/rename modal -->
+  <div id="modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <h2 id="modal-title" class="modal-title">Edit Stop</h2>
+      <label class="modal-label" for="modal-name-input">Custom name</label>
+      <input id="modal-name-input" class="modal-input" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      <div class="modal-actions">
+        <button id="modal-save" class="btn btn-primary">Save</button>
+        <button id="modal-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="modal-remove" class="btn btn-danger">Remove stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name prompt when adding a stop from search -->
+  <div id="name-prompt" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="prompt-title" hidden>
+    <div class="modal-box">
+      <h2 id="prompt-title" class="modal-title">Name this stop</h2>
+      <p id="prompt-stop-desc" class="modal-stop-desc"></p>
+      <label class="modal-label" for="prompt-name-input">Custom name</label>
+      <input id="prompt-name-input" class="modal-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="e.g. Home, Office, School">
+      <div class="modal-actions">
+        <button id="prompt-save" class="btn btn-primary">Add to favourites</button>
+        <button id="prompt-cancel" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
